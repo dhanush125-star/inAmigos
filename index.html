@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos - Together We Create Impact</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fbf9;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #1b8a3f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            color: #1b8a3f;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: #666;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444444;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: #1b8a3f;
+            border-bottom: 2px solid #1b8a3f;
+            padding-bottom: 4px;
+        }
+
+        .btn-donate {
+            background-color: #1b8a3f;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-donate:hover {
+            background-color: #146c30;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            background: linear-gradient(135deg, #ffffff 60%, #e8f5ec 100%);
+            min-height: 500px;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .hero-content h2 {
+            font-size: 54px;
+            line-height: 1.15;
+            color: #222222;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 span {
+            color: #1b8a3f;
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: #555555;
+            margin-bottom: 30px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn-primary {
+            background-color: #1b8a3f;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            border: 1px solid #1b8a3f;
+            color: #1b8a3f;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .social-follow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #3b5998;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .social-icon.tw { background-color: #1da1f2; }
+        .social-icon.in { background-color: #0077b5; }
+        .social-icon.ig { background-color: #e1306c; }
+
+        .hero-image-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Stand-in placeholder representation for visual layouts */
+        .image-placeholder-circle {
+            width: 420px;
+            height: 420px;
+            background-color: #c2e2cc;
+            border-radius: 40% 60% 60% 40% / 50% 30% 70% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 8px solid #ffffff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .image-placeholder-circle::after {
+            content: "♥ Happy Children Community Unity";
+            color: #146c30;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- STATS COUNTER BAR --- */
+        .stats-bar {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            margin: -40px 8% 60px 8%;
+            padding: 30px 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative;
+            z-index: 10;
+            border: 1px solid #eef5f0;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .stat-item:not(:last-child) {
+            border-right: 1px solid #eaeaea;
+        }
+
+        .stat-icon {
+            width: 54px;
+            height: 54px;
+            background-color: #e8f5ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1b8a3f;
+            font-size: 24px;
+        }
+
+        .stat-info h3 {
+            font-size: 28px;
+            color: #222222;
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            font-size: 14px;
+            color: #333333;
+            font-weight: 600;
+        }
+
+        .stat-info span {
+            font-size: 12px;
+            color: #777777;
+            display: block;
+        }
+
+        /* --- SECTION HEADERS --- */
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-tag {
+            color: #1b8a3f;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #222222;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 span {
+            color: #1b8a3f;
+        }
+
+        .section-header p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        .decorator-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .decorator-line::before, .decorator-line::after {
+            content: "";
+            width: 50px;
+            height: 1px;
+            background-color: #1b8a3f;
+        }
+
+        .decorator-line .heart {
+            color: #1b8a3f;
+            font-size: 14px;
+        }
+
+        /* --- CARDS GRID PATTERN --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 0 8%;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card-img-dump {
+            height: 180px;
+            background-color: #dedede;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .card-1-bg { background-color: #d1e7dd; }
+        .card-2-bg { background-color: #cfe2ff; }
+        .card-3-bg { background-color: #e2e3e5; }
+        .card-4-bg { background-color: #fff3cd; }
+
+        .card-badge-icon {
+            width: 46px;
+            height: 46px;
+            background-color: #1b8a3f;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            position: absolute;
+            bottom: -23px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 35px 20px 25px 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            font-size: 18px;
+            color: #222222;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            color: #1b8a3f;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: auto;
+        }
+
+        /* --- DYNAMIC ACTION CALL SECTION --- */
+        .action-banner-bg {
+            background-color: #0b3a1a;
+            color: white;
+            padding: 60px 8%;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .action-text-pane {
+            flex: 1;
+        }
+
+        .action-text-pane h2 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .action-text-pane h2 span {
+            color: #4cd175;
+        }
+
+        .action-text-pane p {
+            font-size: 15px;
+            color: #cbdccf;
+            margin-bottom: 25px;
+        }
+
+        .action-grid-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .action-mini-card {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .action-mini-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .action-mini-card p {
+            font-size: 12px;
+            color: #b3cbd7;
+            margin-bottom: 15px;
+        }
+
+        .action-mini-card a {
+            color: #4cd175;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* --- QUOTE BANNER SECTION --- */
+        .quote-container {
+            padding: 0 8%;
+            margin-bottom: 60px;
+        }
+
+        .quote-box {
+            background-color: #1b8a3f;
+            color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .quote-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .quote-icon {
+            font-size: 48px;
+            line-height: 1;
+            font-family: Georgia, serif;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .quote-text p {
+            font-size: 18px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .quote-text span {
+            font-size: 14px;
+            color: #d1e7dd;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .quote-hands-icon {
+            font-size: 40px;
+            opacity: 0.2;
+        }
+
+        /* --- FOOTER COMPACT SECTION --- */
+        .footer-banner-summary {
+            background-color: #e8f5ec;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #d1e7dd;
+        }
+
+        .footer-logo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #1b8a3f;
+        }
+
+        .footer-stats-summary {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .footer-stats-summary strong {
+            color: #1b8a3f;
+        }
+        img{
+            height: 180px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <div class="logo-icon">♣</div>
+            <div class="logo-text">
+                <h1>InAmigos</h1>
+                <p>Together We Create Impact</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Impact</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Get Involved</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <a href="#" class="btn-donate">Donate Now ♥</a>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h2>Together<br>We Create<br><span>Impact</span></h2>
+            <p>InAmigos is dedicated to building a better tomorrow by empowering communities, spreading awareness, and creating sustainable change.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Join Us →</a>
+                <a href="#" class="btn-secondary">Learn More</a>
+            </div>
+            <div class="social-follow">
+                <span>Follow Us:</span>
+                <a href="#" class="social-icon ig">📸</a>
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon tw">🐦</a>
+                <a href="#" class="social-icon in">in</a>
+            </div>
+        </div>
+        <div class="hero-image-area">
+            <div class="image-placeholder-circle"><img src="https://th.bing.com/th/id/OIP.TQb1ceIYNTT_PgmabY3S4wHaE8?w=248&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset=""></div>
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3>200+</h3>
+                <p>Volunteers</p>
+                <span>Working selflessly</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">🎓</div>
+            <div class="stat-info">
+                <h3>1000+</h3>
+                <p>Children Educated</p>
+                <span>Building a brighter future</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">💚</div>
+            <div class="stat-info">
+                <h3>50+</h3>
+                <p>Projects Completed</p>
+                <span>Creating real impact</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">🧑‍🤝‍🧑</div>
+            <div class="stat-info">
+                <h3>10K+</h3>
+                <p>Lives Impacted</p>
+                <span>Together we grow</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <span class="section-tag">— Our Impact</span>
+            <h2>Creating Real Change, Transforming Lives</h2>
+            <p>Every step we take, every project we implement, and every helping hand we extend brings us closer to a better and more equal world. Here's the change we've made together.</p>
+            <div class="decorator-line"><span class="heart">♥</span></div>
+            <h3 style="font-size: 22px; color: #222; margin-top:10px;">Stories Behind Our Impact</h3>
+        </div>
+
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-img-dump card-1-bg">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.EEBkNNf-8Tu1xfZqylARdQHaGR?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="photo">
+                    <div class="card-badge-icon">📖</div>
+                </div>
+                <div class="card-body">
+                    <h3>Education Changes Everything</h3>
+                    <p>We provide books, guidance and support to help children dream big and achieve their goals.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump card-2-bg">
+                    <img src="https://th.bing.com/th/id/OIP.B1MzBHfAn8mVw-czn-gddQHaEV?w=267&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset="">
+                    <div class="card-badge-icon">💚</div>
+                </div>
+                <div class="card-body">
+                    <h3>Better Health, Better Life</h3>
+                    <p>Our health awareness camps promote hygiene and well-being in communities.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump card-3-bg">
+                   <img src="https://th.bing.com/th/id/OIP.q25spUtKyzC161MNiw-ZNgHaDx?w=313&h=178&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset="">
+                    <div class="card-badge-icon">🌱</div>
+                </div>
+                <div class="card-body">
+                    <h3>A Greener Tomorrow</h3>
+                    <p>Through plantation drives and cleanliness campaigns, we protect our environment.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump card-4-bg">
+                    <img src="https://th.bing.com/th/id/OIP.vV2j12jDTemyWyJl5oRVjwHaFj?w=224&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset="">
+                    <div class="card-badge-icon">🤲</div>
+                </div>
+                <div class="card-body">
+                    <h3>Support That Transforms</h3>
+                    <p>Your donations and support help us reach more people and change more lives.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #ffffff; padding: 60px 0 30px 0; border-top: 1px solid #eee;">
+        <div class="section-header">
+            <h2>Our Projects</h2>
+            <div class="decorator-line"><span class="heart">♥</span></div>
+            <p>We work on multiple initiatives to bring positive change in communities and create a better tomorrow for everyone.</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-img-dump" style="background-color: #e2f0d9;">
+                    <img src="data:image/webp;base64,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" alt="" srcset="">
+                    <div class="card-badge-icon">📖</div>
+                </div>
+                <div class="card-body">
+                    <h3>Education for All</h3>
+                    <p>We provide quality education, study materials and guidance to underprivileged children to help them build a brighter future.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump" style="background-color: #fce4d6;">
+                    <img src="https://th.bing.com/th/id/OIP.plpYq5Tphr7CMi3cdHiWxQHaER?w=290&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset="">
+                    <div class="card-badge-icon">🩺</div>
+                </div>
+                <div class="card-body">
+                    <h3>Health & Hygiene</h3>
+                    <p>We organize health check-up camps and awareness programs to promote good health, hygiene and sanitation in communities.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump" style="background-color: #fff2cc;">
+                    <img src="https://th.bing.com/th/id/OIP.YWbjaDNwd8zLgSej4Ou_FQHaEN?w=321&h=183&c=7&r=0&o=7&pid=1.7&rm=3" alt="" srcset="">
+                    <div class="card-badge-icon">🍃</div>
+                </div>
+                <div class="card-body">
+                    <h3>Environment Protection</h3>
+                    <p>We conduct tree plantation drives, cleanliness campaigns and work towards a greener and cleaner environment for future generations.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-dump" style="background-color: #e1f5fe;">
+                    <img src="data:image/webp;base64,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" alt="" srcset="">
+                    <div class="card-badge-icon">🤲</div>
+                </div>
+                <div class="card-body">
+                    <h3>Fundraising & Support</h3>
+                    <p>We raise funds and resources to support people in need and help them lead a dignified and happy life.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="action-banner-bg">
+        <div class="action-text-pane">
+            <span style="color:#4cd175; text-transform:uppercase; font-size:12px; font-weight:700; letter-spacing:1px; display:block; margin-bottom:10px;">— GET INVOLVED</span>
+            <h2>Join Us in<br>Creating <span>Change</span></h2>
+            <p>Every step you take with us brings hope, support and a better tomorrow for those who need it most.</p>
+            
+            <div style="display:flex; flex-direction:column; gap:15px; margin-bottom:25px; font-size:14px; color:#cbdccf;">
+                <div><strong>💚 Be a Volunteer:</strong> Give your time and make a difference</div>
+                <div><strong>🤝 Donate:</strong> Your support can change lives</div>
+                <div><strong>📢 Spread Awareness:</strong> Share our mission and inspire others</div>
+            </div>
+
+            <div style="display:flex; gap:15px;">
+                <a href="#" class="btn-primary" style="background-color:#4cd175; color:#0b3a1a;">Join Us Today →</a>
+                <a href="#" class="btn-secondary" style="border-color:white; color:white;">Contact Us →</a>
+            </div>
+        </div>
+
+        <div style="flex: 1.2; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <h3 style="color:white; font-size:24px; margin-bottom:25px; font-weight:700;">Get Involved Today!</h3>
+            <div class="action-grid-links">
+                <div class="action-mini-card">
+                    <div style="font-size:24px; margin-bottom:8px;">🙌</div>
+                    <h4>Volunteer</h4>
+                    <p>Join our volunteers and be a part of meaningful community work.</p>
+                    <a href="#">Sign Up →</a>
+                </div>
+                <div class="action-mini-card">
+                    <div style="font-size:24px; margin-bottom:8px;">💚</div>
+                    <h4>Donate</h4>
+                    <p>Your donation helps us provide resources and support to those in need.</p>
+                    <a href="#">Donate Now →</a>
+                </div>
+                <div class="action-mini-card">
+                    <div style="font-size:24px; margin-bottom:8px;">🔗</div>
+                    <h4>Spread the Word</h4>
+                    <p>Share our mission with your friends and help us reach more people.</p>
+                    <a href="#">Share Now →</a>
+                </div>
+                <div class="action-mini-card">
+                    <div style="font-size:24px; margin-bottom:8px;">✉️</div>
+                    <h4>Stay Connected</h4>
+                    <p>Subscribe to our newsletter and stay updated with our latest initiatives.</p>
+                    <a href="#">Subscribe Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-container">
+        <div class="quote-box">
+            <div class="quote-content">
+                <div class="quote-icon">“</div>
+                <div class="quote-text">
+                    <p>"Alone we can do so little; together we can do so much."</p>
+                    <span>– Helen Keller</span>
+                </div>
+            </div>
+            <div class="quote-hands-icon">🤲</div>
+        </div>
+    </section>
+
+    <footer class="footer-banner-summary">
+        <div class="footer-logo-title">
+            <span>♣</span> Together, We Can Create More Impact
+        </div>
+        <div class="footer-stats-summary">
+            <span><strong>200+</strong> Volunteers</span>
+            <span><strong>1000+</strong> Children Educated</span>
+            <span><strong>50+</strong> Projects Completed</span>
+            <span><strong>10K+</strong> Lives Impacted</span>
+        </div>
+    </footer>
+
+</body>
+</html>
